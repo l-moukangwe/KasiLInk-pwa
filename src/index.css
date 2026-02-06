@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* KasiLink Design System - South African Inspired */
+
+@layer base {
+  :root {
+    /* Primary Purple - Brand Identity */
+    --primary: 270 60% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 270 60% 65%;
+    --primary-dark: 270 60% 35%;
+
+    /* Teal - Trust & Growth */
+    --teal: 174 70% 40%;
+    --teal-foreground: 0 0% 100%;
+    --teal-light: 174 60% 55%;
+
+    /* Background & Surfaces */
+    --background: 0 0% 98%;
+    --foreground: 240 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    /* Secondary - Soft Purple */
+    --secondary: 270 30% 95%;
+    --secondary-foreground: 270 60% 30%;
+
+    /* Muted */
+    --muted: 240 5% 92%;
+    --muted-foreground: 240 5% 45%;
+
+    /* Accent - Warm Orange */
+    --accent: 25 95% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Success Green */
+    --success: 145 65% 42%;
+    --success-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 240 5% 85%;
+    --input: 240 5% 85%;
+    --ring: 270 60% 50%;
+
+    --radius: 1rem;
+
+    /* Dashboard Card Colors */
+    --card-spaza: 270 60% 50%;
+    --card-orders: 25 95% 55%;
+    --card-tracking: 174 70% 40%;
+    --card-hub: 340 75% 55%;
+
+    /* Sidebar */
+    --sidebar-background: 270 60% 50%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 270 60% 50%;
+    --sidebar-accent: 270 50% 60%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 270 50% 45%;
+    --sidebar-ring: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 240 10% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 240 10% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 10% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 270 60% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 30% 20%;
+    --secondary-foreground: 270 60% 80%;
+
+    --muted: 240 5% 18%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 25 95% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 240 5% 25%;
+    --input: 240 5% 25%;
+    --ring: 270 60% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Splash screen animation */
+  .splash-fade-in {
+    animation: splashFadeIn 1s ease-out forwards;
+  }
+
+  .splash-logo {
+    animation: splashLogo 1.5s ease-out forwards;
+  }
+
+  /* Dashboard card styles */
+  .dashboard-card {
+    @apply relative overflow-hidden rounded-2xl p-6 transition-all duration-300;
+    @apply hover:scale-[1.02] hover:shadow-xl active:scale-[0.98];
+  }
+
+  .dashboard-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 100%);
+  }
+
+  .dashboard-card:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Search bar expand animation */
+  .search-expand {
+    animation: searchExpand 0.3s ease-out forwards;
+  }
+
+  .search-collapse {
+    animation: searchCollapse 0.3s ease-out forwards;
+  }
+
+  /* Business card styles */
+  .business-card {
+    @apply bg-card rounded-xl p-4 shadow-sm transition-all duration-200;
+    @apply hover:shadow-md hover:translate-y-[-2px] active:scale-[0.98];
+  }
+
+  /* Category chip */
+  .category-chip {
+    @apply inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium;
+    @apply transition-all duration-200 cursor-pointer;
+  }
+
+  .category-chip-active {
+    @apply bg-primary text-primary-foreground shadow-md;
+  }
+
+  .category-chip-inactive {
+    @apply bg-secondary text-secondary-foreground hover:bg-primary/10;
+  }
+
+  /* Status badges */
+  .status-open {
+    @apply bg-success/15 text-success;
+  }
+
+  .status-closed {
+    @apply bg-destructive/15 text-destructive;
+  }
+
+  /* Auth input styling */
+  .auth-input {
+    @apply h-14 rounded-xl border-2 border-muted bg-background px-4;
+    @apply focus:border-primary focus:ring-2 focus:ring-primary/20;
+    @apply transition-all duration-200;
+  }
+
+  /* Bottom navigation */
+  .bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-card border-t border-border;
+    @apply flex items-center justify-around py-2 px-4;
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+
+  .bottom-nav-item {
+    @apply flex flex-col items-center gap-1 p-2 rounded-xl;
+    @apply transition-all duration-200;
+  }
+
+  .bottom-nav-item-active {
+    @apply text-primary bg-primary/10;
+  }
+
+  .bottom-nav-item-inactive {
+    @apply text-muted-foreground hover:text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Safe area padding for mobile */
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-background/80 backdrop-blur-lg;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-dark)) 100%);
+  }
+
+  .gradient-teal {
+    background: linear-gradient(135deg, hsl(var(--teal)) 0%, hsl(var(--teal-light)) 100%);
+  }
+
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(25 95% 45%) 100%);
+  }
+
+  .gradient-hub {
+    background: linear-gradient(135deg, hsl(var(--card-hub)) 0%, hsl(340 75% 45%) 100%);
+  }
+}
+
+/* Keyframe animations */
+@keyframes splashFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splashLogo {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes searchExpand {
+  from {
+    width: 48px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  to {
+    width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@keyframes searchCollapse {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 48px;
+  }
+}
+
+/* Page transitions */
+.page-enter {
+  animation: pageEnter 0.3s ease-out forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
